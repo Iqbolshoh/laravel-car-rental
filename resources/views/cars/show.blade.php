@@ -36,7 +36,7 @@
                 <div class="grid grid-cols-2 sm:grid-cols-3 gap-6">
                     <div class="flex flex-col items-center p-4 bg-zinc-50 rounded-lg text-center">
                         <i class="fas fa-tachometer-alt text-3xl text-amber-500 mb-3"></i>
-                        <span class="text-zinc-800 font-semibold text-sm uppercase">{{ $car->horsepower }}</span>
+                        <span class="text-zinc-800 font-semibold text-sm uppercase">{{ $car->horsepower }} HP</span>
                     </div>
                     <div class="flex flex-col items-center p-4 bg-zinc-50 rounded-lg text-center">
                         <i class="fas fa-chair text-3xl text-amber-500 mb-3"></i>

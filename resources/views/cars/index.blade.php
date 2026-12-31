@@ -57,7 +57,7 @@
                 </div>
 
                 <div class="grid grid-cols-2 gap-y-4 mb-8 mt-4">
-                    <div class="flex items-center text-zinc-600 text-sm"><i class="fas fa-tachometer-alt w-6 text-amber-500"></i> {{ $car->horsepower }}</div>
+                    <div class="flex items-center text-zinc-600 text-sm"><i class="fas fa-tachometer-alt w-6 text-amber-500"></i> {{ $car->horsepower }} HP</div>
                     <div class="flex items-center text-zinc-600 text-sm"><i class="fas fa-cogs w-6 text-amber-500"></i> {{ $car->transmission }}</div>
                     <div class="flex items-center text-zinc-600 text-sm"><i class="fas fa-chair w-6 text-amber-500"></i> {{ $car->seats }} Seats</div>
                     <div class="flex items-center text-zinc-600 text-sm"><i class="fas fa-gas-pump w-6 text-amber-500"></i> {{ $car->fuel_type }}</div>
@@ -70,7 +70,15 @@
                 </div>
             </div>
         </div>
-        @endforeach
+        @empty
+        <div class="col-span-full text-center py-20">
+            <i class="fas fa-car-side text-5xl text-zinc-300 mb-6"></i>
+            <p class="text-zinc-500 uppercase tracking-widest mb-6">No vehicles found in this category</p>
+            <a href="{{ route('cars.index') }}" class="inline-block bg-zinc-900 text-white px-8 py-3 rounded hover:bg-amber-500 hover:text-zinc-950 transition-colors duration-300 font-bold uppercase tracking-widest">
+                Show All Cars
+            </a>
+        </div>
+        @endforelse
 
     </div>
 </div>

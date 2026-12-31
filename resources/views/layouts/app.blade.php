@@ -53,13 +53,30 @@
 
                 <!-- Mobile Menu Button -->
                 <div class="md:hidden">
-                    <button type="button" class="text-zinc-300 hover:text-white focus:outline-none">
+                    <button type="button" id="mobile-menu-button" aria-controls="mobile-menu" aria-expanded="false" aria-label="Toggle menu" class="text-zinc-300 hover:text-white focus:outline-none">
                         <i class="fas fa-bars text-2xl"></i>
                     </button>
                 </div>
             </div>
         </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-zinc-800">
+            <div class="px-4 py-4 flex flex-col space-y-1">
+                <a href="{{ route('home') }}" class="px-3 py-3 text-sm font-medium hover:text-amber-500 uppercase tracking-widest">Home</a>
+                <a href="{{ route('cars.index') }}" class="px-3 py-3 text-sm font-medium hover:text-amber-500 uppercase tracking-widest">Cars</a>
+                <a href="{{ route('orders.index') }}" class="px-3 py-3 text-sm font-medium hover:text-amber-500 uppercase tracking-widest">Orders</a>
+            </div>
+        </div>
     </nav>
+
+    <script>
+        document.getElementById('mobile-menu-button').addEventListener('click', function () {
+            const menu = document.getElementById('mobile-menu');
+            const open = menu.classList.toggle('hidden') === false;
+            this.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+    </script>
 
     <!-- Main Content Area -->
     <main class="flex-grow">

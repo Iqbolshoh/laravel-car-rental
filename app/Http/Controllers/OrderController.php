@@ -65,6 +65,12 @@ class OrderController extends Controller
 
     public function cancel(Order $order): RedirectResponse
     {
+        if (! in_array($order->status, ['pending', 'confirmed'], true)) {
+            return redirect()
+                ->route('orders.index')
+                ->withErrors(['order' => 'Only pending or confirmed orders can be cancelled.']);
+        }
+
         $order->update(['status' => 'cancelled']);
 
         if ($order->car->status === 'reserved') {

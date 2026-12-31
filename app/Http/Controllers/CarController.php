@@ -9,9 +9,12 @@ class CarController extends Controller
 {
     public function index(Request $request)
     {
+        $category = $request->query('category');
+        $selectedCategory = is_string($category) ? trim($category) : '';
+
         $cars = Car::query()
-            ->when($request->filled('category'), function ($query) use ($request) {
-                $query->where('category', $request->input('category'));
+            ->when($selectedCategory !== '', function ($query) use ($selectedCategory) {
+                $query->where('category', $selectedCategory);
             })
             ->orderBy('name')
             ->get();
@@ -21,13 +24,12 @@ class CarController extends Controller
         return view('cars.index', [
             'cars' => $cars,
             'categories' => $categories,
-            'selectedCategory' => $request->input('category', ''),
+            'selectedCategory' => $selectedCategory,
         ]);
     }
 
-    public function show(int $id)
+    public function show(Car $car)
     {
-        $car = Car::findOrFail($id);
         return view('cars.show', [
             'car' => $car
         ]);

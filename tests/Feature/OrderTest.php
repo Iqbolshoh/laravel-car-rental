@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Http\Controllers\OrderController;
 use App\Models\Car;
 use App\Models\Order;
 use Database\Seeders\DatabaseSeeder;
@@ -28,6 +29,13 @@ class OrderTest extends TestCase
         $this->get('/cars/'.Car::first()->id)->assertOk();
     }
 
+    public function test_invalid_car_urls_and_filters_do_not_crash(): void
+    {
+        $this->get('/cars/abc')->assertNotFound();
+        $this->get('/cars/999999')->assertNotFound();
+        $this->get('/cars?category[]=Sports')->assertOk();
+    }
+
     public function test_booking_an_available_car_reserves_it(): void
     {
         $car = Car::where('status', 'available')->first();
@@ -44,13 +52,35 @@ class OrderTest extends TestCase
         $order = Order::latest('id')->first();
         $this->assertSame(3, $order->total_days);
         $this->assertSame('reserved', $car->fresh()->status);
+        $this->assertSame([$order->id], session(OrderController::SESSION_KEY));
+
+        $this->get('/orders')->assertOk()->assertSee('Test Driver');
+    }
+
+    public function test_orders_page_hides_other_customers_orders(): void
+    {
+        $order = Order::first();
+
+        $this->get('/orders')
+            ->assertOk()
+            ->assertDontSee($order->email)
+            ->assertSee('You have no reservations yet');
+    }
+
+    public function test_a_visitor_cannot_cancel_someone_elses_order(): void
+    {
+        $order = Order::where('status', 'pending')->first();
+
+        $this->patch("/orders/{$order->id}/cancel")->assertNotFound();
+
+        $this->assertSame('pending', $order->fresh()->status);
     }
 
     public function test_a_completed_order_cannot_be_cancelled(): void
     {
         $order = Order::where('status', 'completed')->first();
 
-        $this->patch("/orders/{$order->id}/cancel")->assertRedirect('/orders');
+        $this->withSession([OrderController::SESSION_KEY => [$order->id]])->patch("/orders/{$order->id}/cancel")->assertRedirect('/orders');
 
         $this->assertSame('completed', $order->fresh()->status);
     }
@@ -59,7 +89,9 @@ class OrderTest extends TestCase
     {
         $order = Order::where('status', 'pending')->first();
 
-        $this->patch("/orders/{$order->id}/cancel")->assertRedirect('/orders');
+        $this->withSession([OrderController::SESSION_KEY => [$order->id]])
+            ->patch("/orders/{$order->id}/cancel")
+            ->assertRedirect('/orders');
 
         $this->assertSame('cancelled', $order->fresh()->status);
         $this->assertSame('available', $order->car->fresh()->status);

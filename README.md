@@ -7,84 +7,105 @@
 ![Tests](https://img.shields.io/badge/tests-PHPUnit-3C9CD7?style=flat-square)
 ![License](https://img.shields.io/badge/license-MIT-green?style=flat-square)
 
-**EliteDrive** is a small, clean car rental website built with **Laravel 13**. Visitors browse a fleet of luxury and exotic cars, filter them by category, open a car's detail page and book it for a date range. The booking total is calculated automatically, the car is marked as reserved, and every reservation appears on the **My Orders** page where it can be cancelled.
+**EliteDrive** is a clean, dark-themed car rental website built with **Laravel 13**. Visitors browse a fleet of luxury and exotic cars, filter it by category, open a car's page and book it for a date range. The price is calculated on the server, the car is locked as **reserved**, and the visitor sees their own bookings on **My Orders**, where they can cancel them.
 
 ![EliteDrive home page](./screenshots/home.jpg)
 
 ## 📑 Table of Contents
 
-- [Features](#-features)
-- [Screenshots](#-screenshots)
-- [How to Use](#-how-to-use)
-- [Booking Rules](#-booking-rules)
-- [Getting Started](#️-getting-started)
-- [Project Structure](#-project-structure)
-- [Technologies Used](#-technologies-used)
-- [Contributing](#-contributing)
-- [License](#-license)
-- [Connect with Me](#-connect-with-me)
+- [✨ Features](#-features)
+- [📸 Screenshots](#-screenshots)
+- [🧭 How It Works](#-how-it-works)
+- [📏 Booking Rules](#-booking-rules)
+- [🚀 Getting Started](#-getting-started)
+- [🗂 Structure](#-structure)
+- [🛠 Tech Stack](#-tech-stack)
+- [🤝 Contributing](#-contributing)
+- [📄 License](#-license)
+- [📬 Connect with Me](#-connect-with-me)
 
-## 🚀 Features
+## ✨ Features
 
 - 🏠 **Landing page** — a full-screen hero and the three most expensive available cars as "Featured Models".
 - 🚘 **Fleet catalogue** — every car with its photo, status, daily price, horsepower, transmission, seats and fuel type.
-- 🔎 **Category filter** — pick a category (Exotic, Sports, Luxury SUV…) and the list updates instantly; a friendly empty state when nothing matches.
+- 🔎 **Category filter** — Exotic, Sports, Supercar, Luxury SUV and more, with a friendly empty state when nothing matches.
 - 📄 **Car details** — large photo, overview, key specs and a sticky booking card with the daily rate.
-- 📝 **Online booking** — name, email, phone, pick-up and return dates, all validated on the server.
-- 💵 **Automatic pricing** — `total = rental days × daily rate`, saved with the order.
-- 🔒 **Availability lock** — a booked car becomes **reserved** and cannot be booked again until the order is cancelled.
-- 📋 **My Orders** — order number, car, customer, dates, rental length, total and a coloured status badge (pending, confirmed, completed, cancelled).
+- 📝 **Online booking** — name, email, phone, pick-up and return dates, all validated on the server with clear error messages.
+- 💵 **Automatic pricing** — `total = rental days × daily rate`, stored with the order.
+- 🔒 **Availability lock** — a booked car becomes **reserved** inside a database transaction, so it cannot be booked twice.
+- 📋 **My Orders** — order number, car, dates, rental length, total and a coloured status badge (pending, confirmed, completed, cancelled).
+- 🕶 **Private orders** — each visitor sees and cancels only the orders placed in their own browser session.
 - ❌ **Cancel a reservation** — pending and confirmed orders can be cancelled, which frees the car again.
-- 📱 **Responsive design** — dark, premium look with a working mobile menu.
+- 📱 **Responsive design** — premium dark look with a working mobile menu.
 - 🌱 **Demo data** — seeders add 7 cars and 3 sample orders.
+- 🧪 **Feature tests** — pages, booking, privacy and cancelling are covered by PHPUnit.
 
-## 👀 Screenshots
+## 📸 Screenshots
 
-| Home — featured models | Fleet catalogue |
+### 🖥 Desktop
+
+| Home — hero | Home — featured models |
 | :---: | :---: |
-| ![Featured models](./screenshots/featured.jpg) | ![Fleet](./screenshots/fleet-filter.jpg) |
-| **Car details and booking form** | **Reserved car (booking disabled)** |
-| ![Car details](./screenshots/car-details.jpg) | ![Reserved car](./screenshots/car-reserved.jpg) |
-| **My Orders** | **Full fleet page** |
-| ![Orders](./screenshots/orders.jpg) | ![Full fleet](./screenshots/fleet.jpg) |
+| ![Home](./screenshots/home.jpg) | ![Featured models](./screenshots/featured.jpg) |
+| **Fleet filtered by category** | **Empty category** |
+| ![Fleet filter](./screenshots/fleet-filter.jpg) | ![Empty category](./screenshots/fleet-empty.jpg) |
+| **Booking form filled in** | **Validation errors** |
+| ![Booking form](./screenshots/booking-form.jpg) | ![Validation errors](./screenshots/booking-errors.jpg) |
+| **Booking submitted** | **Reserved car (booking disabled)** |
+| ![Booking submitted](./screenshots/booking-success.jpg) | ![Reserved car](./screenshots/car-reserved.jpg) |
+| **My Orders — nothing booked yet** | **My Orders — order cancelled** |
+| ![No orders](./screenshots/orders-empty.jpg) | ![Order cancelled](./screenshots/order-cancelled.jpg) |
+
+<details>
+<summary>📜 Full-page captures</summary>
+
+| Home page | Fleet page |
+| :---: | :---: |
+| ![Full home page](./screenshots/home-full.jpg) | ![Full fleet page](./screenshots/fleet.jpg) |
+| **Car details page** | **My Orders with two bookings** |
+| ![Car details](./screenshots/car-details.jpg) | ![Orders](./screenshots/orders.jpg) |
+
+</details>
 
 ### 📱 Mobile
 
-| Home | Menu | Fleet | Booking | Orders |
-| :---: | :---: | :---: | :---: | :---: |
-| <img src="./screenshots/mobile-home.jpg" alt="Mobile home" width="160"> | <img src="./screenshots/mobile-menu.jpg" alt="Mobile menu" width="160"> | <img src="./screenshots/mobile-fleet.jpg" alt="Mobile fleet" width="160"> | <img src="./screenshots/mobile-booking.jpg" alt="Mobile booking form" width="160"> | <img src="./screenshots/mobile-orders.jpg" alt="Mobile orders" width="160"> |
+| Home | Menu | Fleet |
+| :---: | :---: | :---: |
+| ![Mobile home](./screenshots/mobile-home.jpg) | ![Mobile menu](./screenshots/mobile-menu.jpg) | ![Mobile fleet](./screenshots/mobile-fleet.jpg) |
+| **Car page** | **Booking form** | **My Orders** |
+| ![Mobile car](./screenshots/mobile-car.jpg) | ![Mobile booking](./screenshots/mobile-booking.jpg) | ![Mobile orders](./screenshots/mobile-orders.jpg) |
 
-## 🧭 How to Use
+## 🧭 How It Works
 
-1. **Open the home page** and click **Explore Fleet**, or pick one of the featured models.
-2. **Browse the fleet** on `/cars`. Use the category dropdown to narrow the list.
-3. **Open a car** with **Reserve Now** to see its details and daily rate.
-4. **Fill in the booking form** — full name, email, phone, start date and end date — and press **Confirm Order**.
-5. You are taken to **My Orders** (`/orders`), where the new reservation shows as **pending** with its total price.
-6. Changed your mind? Press **Cancel Order** — the order becomes **cancelled** and the car is available again.
+1. 🏠 Open the home page and pick a featured car, or press **Cars** to see the whole fleet.
+2. 🔎 Choose a category in the filter to narrow the list.
+3. 📄 Open a car and fill in the booking card: full name, email, phone, start and end date.
+4. ✅ Press **Confirm Order**. The order is saved as **pending**, the car becomes **reserved** and you land on **My Orders**.
+5. ❌ Changed your mind? Press **Cancel Order** — the order is marked **cancelled** and the car is available again.
 
 ## 📏 Booking Rules
 
 | Rule | Details |
 | --- | --- |
-| Start date | Today or later |
-| End date | Must be after the start date |
-| Rental length | Number of days between the two dates (3 nights = 3 days) |
-| Total price | Rental days × the car's daily rate |
-| Availability | Only cars with status `available` can be booked; a booking sets the car to `reserved` |
-| Cancelling | Allowed only for `pending` and `confirmed` orders; the car returns to `available` |
+| 📅 Start date | Today or later |
+| 📅 End date | Must be after the start date |
+| ⏱ Rental length | Number of days between the two dates (3 nights = 3 days) |
+| 💵 Total price | Rental days × the car's daily rate |
+| 🔒 Availability | Only cars with status `available` can be booked; a booking sets the car to `reserved` |
+| 🕶 Privacy | My Orders lists only the orders created in the current browser session |
+| ❌ Cancelling | Only your own `pending` and `confirmed` orders; the car returns to `available` |
 
 Car statuses: `available`, `reserved`, `maintenance`. Order statuses: `pending`, `confirmed`, `completed`, `cancelled`.
 
-> There is no login: the orders page lists all reservations, which makes the project a simple, easy-to-read demo of a booking flow.
+> ℹ️ There are no user accounts. Orders are tied to the visitor's session, which keeps the project a small, easy-to-read demo of a booking flow.
 
-## 🛠️ Getting Started
+## 🚀 Getting Started
 
-### Requirements
+### ✅ Requirements
 
 - PHP **8.3+** with the usual Laravel extensions (`pdo_sqlite` or `pdo_mysql`)
 - Composer
-- MySQL / MariaDB, or SQLite for a quick start
+- SQLite for a quick start, or MySQL / MariaDB
 
 The pages load Tailwind CSS and Font Awesome from a CDN, so **no Node.js build is needed** to run the site.
 
@@ -126,7 +147,7 @@ php artisan migrate --seed
 php artisan serve
 ```
 
-Open <http://localhost:8000>.
+Open <http://localhost:8000> 🎉
 
 ### 🧪 Tests
 
@@ -134,9 +155,9 @@ Open <http://localhost:8000>.
 php artisan test
 ```
 
-The feature tests load every page, make a booking and check that only pending or confirmed orders can be cancelled.
+The feature tests load every page, check that bad URLs return 404, make a booking, and make sure a visitor can neither see nor cancel someone else's order.
 
-## 📂 Project Structure
+## 🗂 Structure
 
 ```
 laravel-car-rental/
@@ -144,7 +165,7 @@ laravel-car-rental/
 │   ├── Http/Controllers/
 │   │   ├── HomeController.php     # Featured cars on the landing page
 │   │   ├── CarController.php      # Fleet list, category filter, car details
-│   │   └── OrderController.php    # Orders list, booking, cancelling
+│   │   └── OrderController.php    # My Orders, booking, cancelling
 │   └── Models/
 │       ├── Car.php                # Car with its orders
 │       └── Order.php              # Order that belongs to a car
@@ -158,21 +179,21 @@ laravel-car-rental/
 │   └── orders/index.blade.php     # My Orders
 ├── routes/web.php                 # All routes
 ├── screenshots/                   # Images used in this README
-└── tests/Feature/                 # Page and booking tests
+└── tests/Feature/                 # Page, booking and privacy tests
 ```
 
-### Routes
+### 🛣 Routes
 
 | Method | URL | Action |
 | --- | --- | --- |
 | GET | `/` | Home page with featured cars |
 | GET | `/cars` | Fleet list (`?category=` to filter) |
-| GET | `/cars/{id}` | Car details and booking form |
-| GET | `/orders` | All reservations |
+| GET | `/cars/{car}` | Car details and booking form |
+| GET | `/orders` | The visitor's reservations |
 | POST | `/orders` | Create a reservation |
-| PATCH | `/orders/{order}/cancel` | Cancel a reservation |
+| PATCH | `/orders/{order}/cancel` | Cancel one of the visitor's reservations |
 
-## 🖥 Technologies Used
+## 🛠 Tech Stack
 
 ![Laravel](https://img.shields.io/badge/Laravel-FF2D20?style=for-the-badge&logo=laravel&logoColor=white)
 ![PHP](https://img.shields.io/badge/PHP-777BB4?style=for-the-badge&logo=php&logoColor=white)
@@ -181,29 +202,32 @@ laravel-car-rental/
 ![Font Awesome](https://img.shields.io/badge/Font_Awesome-528DD7?style=for-the-badge&logo=fontawesome&logoColor=white)
 ![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
 ![SQLite](https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white)
+![PHPUnit](https://img.shields.io/badge/PHPUnit-3C9CD7?style=for-the-badge&logo=php&logoColor=white)
 
 ## 🤝 Contributing
 
-Contributions are welcome! Some ideas:
+Ideas and pull requests are welcome! A few things that would make EliteDrive better:
 
-- user accounts, so each customer sees only their own orders;
-- an admin panel to add cars and confirm or complete orders;
-- block only the booked dates instead of the whole car (date-range availability);
-- price filters and sorting on the fleet page;
-- uploaded car photos instead of external image links.
+- 👤 User accounts so customers see their orders on any device
+- 🛠 An admin panel to add cars and confirm or complete orders
+- 📆 Date-based availability instead of a single `reserved` flag
+- 🖼 Uploaded car photos instead of external image links
+- 💳 Online payments and email confirmations
+
+How to contribute:
 
 1. Fork the repository.
 2. Create a branch: `git checkout -b feature/my-idea`.
 3. Commit your changes: `git commit -m "Add my idea"`.
 4. Push the branch and open a pull request.
 
-## 📜 License
+## 📄 License
 
-This project is open-source and available under the [MIT License](./LICENSE).
+This project is open source under the [MIT License](./LICENSE).
 
 ## 📬 Connect with Me
 
-💬 I love meeting new people and discussing tech, business, and creative ideas. Let's connect! You can reach me on these platforms:
+💬 I love meeting new people and talking about tech, business and creative ideas. Let's connect!
 
 <div align="center">
 

@@ -5,7 +5,7 @@
     <!-- Meta information -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', 'Premium Auto')</title>
+    <title>@yield('title', 'EliteDrive Car Rental')</title>
 
     <!-- Tailwind CSS integration -->
     <script src="https://cdn.tailwindcss.com"></script>
